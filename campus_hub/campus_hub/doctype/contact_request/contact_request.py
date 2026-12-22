@@ -6,9 +6,15 @@ from frappe.model.document import Document
 
 
 class ContactRequest(Document):
+
 	def validate(self):
 
 		if len(self.message.strip()) < 10:
 
 			return frappe.throw("Message must contain at least 10 characters.")
+		
+	def before_insert(self):
+	
+			self.status = "Open"
+	
 	
