@@ -1,7 +1,26 @@
+# OS / editor
 .DS_Store
-*.pyc
-*.egg-info
 *.swp
 tags
-node_modules
-__pycache__
+.idea/
+.vscode/
+
+# Python
+*.pyc
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# JS / built assets
+node_modules/
+campus_hub/public/dist/
+
+# Secrets / local config
+.env
+*.env
+
+# Logs
+*.log
