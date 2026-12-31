@@ -6,5 +6,17 @@ form.addEventListener("submit", (event) => {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData);
 
-    console.log(data);
+    frappe.call({
+        method: "campus_hub.api.create_contact_request",
+        type: "POST",
+        args: data,
+
+        callback: function(response) {
+            console.log("Success:", response);
+        },
+
+        error: function(error) {
+            console.error("Error:", error);
+        }
+    });
 });
