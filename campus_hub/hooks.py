@@ -190,6 +190,14 @@ doc_events = {
 # 	],
 # }
 
+scheduler_events = {
+    "cron": {
+        "* * * * *": [
+            "campus_hub.tasks.count_open_requests"
+        ]
+    }
+}
+
 # Testing
 # -------
 
