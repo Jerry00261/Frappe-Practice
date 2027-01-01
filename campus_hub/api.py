@@ -1,8 +1,9 @@
 import frappe
 
 @frappe.whitelist()
-def hello():
-
+def hello(full_name=None):
+    if full_name:
+        return f"Hello, {full_name}!"
     return "Hello from Campus Hub!"
 
 @frappe.whitelist(methods=["POST"])

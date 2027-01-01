@@ -4,10 +4,13 @@ frappe.ui.form.on("Contact Request", {
 
         frm.add_custom_button("Test API", async () => {
             const response = await frappe.call({
-                method: "campus_hub.api.hello"
+                method: "campus_hub.api.hello",
+                args: {
+                    full_name: frm.doc.full_name
+                }
             });
 
-            frappe.msgprint(response.message);
+            frappe.msgprint(frappe.utils.escape_html(response.message));
         });
 
         if (!frm.is_new() && frm.doc.status !== "Closed") {

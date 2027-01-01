@@ -1,7 +1,15 @@
 import frappe
 
 def contact_request_created(doc, method):
-    frappe.msgprint(f"Contact Request {doc.name} was created successfully!") 
+
+    frappe.enqueue(
+        "campus_hub.tasks.process_contact_request",
+        queue="short",
+        request_name=doc.name,
+        enqueue_after_commit=True
+    )
+
+    frappe.msgprint(f"Contact Request {doc.name} was created successfully!")
 
 def contact_request_updated(doc, method):
     old_doc = doc.get_doc_before_save()
@@ -17,3 +25,4 @@ def format_contact_request(doc, method):
 def prevent_open_request_deletion(doc, method):
     if doc.status != "Closed":
         frappe.throw("Cannot delete an open Contact Request. Please close it first.")
+
