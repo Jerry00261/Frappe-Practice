@@ -1,8 +1,9 @@
-// Copyright (c) 2026, Your name and contributors
-// For license information, please see license.txt
+frappe.ui.form.on("Contact Request", {
+    refresh(frm) {
+        frm.toggle_enable("message", frm.doc.status !== "Closed");
+    },
 
-// frappe.ui.form.on("Contact Request", {
-// 	refresh(frm) {
-
-// 	},
-// });
+    status(frm) {
+        frm.toggle_enable("message", frm.doc.status !== "Closed");
+    }
+});

@@ -161,11 +161,18 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
-
+doc_events = {
+    "Contact Request": {
+        "before_save": "campus_hub.events.format_contact_request",
+        "after_insert": "campus_hub.events.contact_request_created",
+        "on_update": "campus_hub.events.contact_request_updated",
+        "on_trash": "campus_hub.events.prevent_open_request_deletion"
+    }
+}
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+# scheduler_events = { 
 # 	"all": [
 # 		"campus_hub.tasks.all"
 # 	],
