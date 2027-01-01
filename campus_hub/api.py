@@ -15,7 +15,6 @@ def create_contact_request(full_name, email, topic, message):
         "topic": topic,
         "message": message
     })
-
     doc.insert()
 
     return {
